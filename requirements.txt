@@ -1,0 +1,7 @@
+requests>=2.31
+pandas>=2.0
+duckdb>=1.1
+dbt-duckdb>=1.9
+scikit-learn>=1.4
+matplotlib>=3.7
+pytest>=8

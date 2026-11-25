@@ -1,0 +1,7 @@
+ci_quality:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CIQA_DB', 'data/warehouse.duckdb') }}"
+      threads: 4

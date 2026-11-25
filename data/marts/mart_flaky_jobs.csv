@@ -1,0 +1,12 @@
+workflow_name,job_family,flaky_events,runs_affected,rerun_runs,flaky_share_of_reruns
+Run tests with twister,twister-build,60,52,719,0.07232267037552156
+Compliance Checks,Run compliance checks on patch series,28,28,776,0.03608247422680412
+Coding Guidelines,Run coding guidelines checks on patch series,26,26,716,0.036312849162011177
+Run tests with twister,twister-build-prep,16,16,719,0.022253129346314324
+Documentation Build,Documentation Build,15,15,654,0.022935779816513763
+BabbleSim Tests,bsim-test,7,7,94,0.07446808510638298
+Hello World (Multiplatform),build,7,4,46,0.08695652173913043
+Run tests with twister,Publish Unit Tests Results,3,3,718,0.004178272980501393
+Code Coverage with codecov,Publish Coverage Results,1,1,1,1.0
+Build with Clang/LLVM,clang-build,1,1,1,1.0
+Code Coverage with codecov,codecov,1,1,1,1.0

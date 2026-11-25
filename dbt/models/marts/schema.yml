@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: dim_workflow
+    columns:
+      - name: workflow_id
+        data_tests: [unique, not_null]
+  - name: fct_runs
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: workflow_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_workflow')
+                field: workflow_id
+  - name: mart_workflow_daily
+    data_tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [run_date, workflow_id]
+  - name: mart_flaky_jobs
+  - name: mart_main_recovery
+  - name: mart_run_features
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]

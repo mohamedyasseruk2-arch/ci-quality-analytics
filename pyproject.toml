@@ -1,0 +1,9 @@
+[project]
+name = "ciqa"
+version = "1.0.0"
+description = "CI quality analytics: flaky jobs, failure trends and failure-risk scoring for GitHub Actions"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

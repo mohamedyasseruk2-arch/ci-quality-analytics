@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: stg_workflow_runs
+    description: One row per GitHub Actions workflow run (latest attempt).
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: workflow_id
+        data_tests: [not_null]
+      - name: conclusion
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [success, failure, cancelled, skipped, timed_out, action_required, neutral, startup_failure, stale]
+      - name: run_attempt
+        data_tests: [not_null]
+      - name: trigger_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [main, pull_request, other]
+  - name: stg_job_attempts
+    description: One row per job per attempt, collected for re-run runs only.
+    columns:
+      - name: job_id
+        data_tests: [unique, not_null]
+      - name: run_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_workflow_runs')
+                field: run_id

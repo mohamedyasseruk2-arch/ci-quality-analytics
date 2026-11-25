@@ -1,0 +1,19 @@
+{
+  "train_runs": 24693,
+  "test_runs": 6174,
+  "test_failure_rate": 0.07304826692581795,
+  "test_period": [
+    "2026-11-18 23:26:10",
+    "2026-11-23 23:52:16"
+  ],
+  "model": {
+    "roc_auc": 0.7771930511070395,
+    "average_precision": 0.23643397390920076,
+    "precision_top10pct": 0.2593192868719611
+  },
+  "baseline_7d_failure_rate": {
+    "roc_auc": 0.6965295053646294,
+    "average_precision": 0.13486466395678962,
+    "precision_top10pct": 0.1539708265802269
+  }
+}
