@@ -35,7 +35,8 @@ In **Model view**, drag to create these relationships (all one-to-many, single d
 - `dim_workflow[workflow_id]` → `mart_main_recovery[workflow_id]`
 - `Calendar[Date]` → `fct_runs[run_date]`
 - `Calendar[Date]` → `mart_workflow_daily[run_date]`
-- `fct_runs[run_id]` → `run_failure_risk[run_id]` (one-to-one)
+- `dim_workflow[workflow_id]` → `run_failure_risk[workflow_id]` (so page 4 can show workflow names;
+  don't also link `run_failure_risk` to `fct_runs`, which would create an ambiguous path)
 
 ## 3. Measures (10 min)
 
