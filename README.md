@@ -11,7 +11,20 @@ broken, and whether failures can be predicted before a run starts.
 **Stack:** Python (ingestion, scikit-learn) · SQL with **dbt** on **DuckDB** (transformation and data
 tests) · **Power BI** (dashboard) · pytest + GitHub Actions (CI)
 
-![Flaky jobs](docs/flaky_jobs.png)
+![Power BI overview](docs/powerbi_page1.png)
+
+## Power BI dashboard
+
+[`powerbi/ci_quality.pbix`](powerbi/ci_quality.pbix) is built on the dbt marts: a star schema
+(`fct_runs` with `dim_workflow` and a `Calendar` table), DAX measures for failure rate, re-run rate and
+time to recover, and four pages. How it was built is in [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md).
+
+| Flaky jobs | Main-branch health | Failure risk |
+|---|---|---|
+| ![Flaky jobs](docs/powerbi_page2.png) | ![Main-branch health](docs/powerbi_page3.png) | ![Failure risk](docs/powerbi_page4.png) |
+
+The risk page groups runs into bands by model score: runs scored High failed 26.5% of the time,
+Medium 12.4% and Low 3.1%. The score ranks runs; it is not a calibrated probability.
 
 ## Findings
 
